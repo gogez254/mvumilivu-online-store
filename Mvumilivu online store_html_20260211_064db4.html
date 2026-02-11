@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mvumilivu Suppliers · Online Store</title>
+    <!-- Google Font & Font Awesome for icons (clean product visuals) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Simple map: using iframe with place coordinates (Nairobi region) -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fafaf8;
+            color: #1e2a2f;
+            padding: 2rem 1.5rem;
+            line-height: 1.5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .store-wrapper {
+            max-width: 1280px;
+            width: 100%;
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+            padding: 2.2rem 2rem;
+        }
+
+        /* page header section — Mvumilivu online store introduction */
+        .store-header {
+            margin-bottom: 2.5rem;
+            border-bottom: 3px solid #f0c45a;
+            padding-bottom: 1.5rem;
+        }
+
+        .store-title {
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        .store-title h1 {
+            font-weight: 700;
+            font-size: 2.1rem;
+            letter-spacing: -0.02em;
+            color: #1e3e3f;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .store-title h1 i {
+            color: #d49b3b;
+            font-size: 2rem;
+        }
+
+        .tagline {
+            color: #586e72;
+            font-weight: 500;
+            font-size: 1.1rem;
+            margin-top: 0.35rem;
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .tagline span {
+            background: #f1ede8;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #3b5e5e;
+        }
+
+        /* product table – clean, airy, modern */
+        .product-table-section {
+            margin-bottom: 2.8rem;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 18px;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            font-size: 0.98rem;
+        }
+
+        th {
+            background-color: #182f32;
+            color: white;
+            font-weight: 600;
+            padding: 1rem 0.8rem;
+            text-align: left;
+            border-right: 1px solid #2c4a4e;
+        }
+
+        th:last-child {
+            border-right: none;
+        }
+
+        td {
+            padding: 1rem 0.8rem;
+            border-bottom: 1px solid #e7eae9;
+            vertical-align: middle;
+            background-color: white;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* product image cell */
+        .product-img-cell {
+            width: 80px;
+            text-align: center;
+        }
+
+        .product-img {
+            width: 56px;
+            height: 56px;
+            background: #f4f6f5;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            color: #3e6b6e;
+            font-size: 1.8rem;
+            border: 1px solid #dfe7e5;
+            transition: all 0.1s ease;
+        }
+
+        /* subtle hover */
+        .product-img:hover {
+            background: #e5eae9;
+            border-color: #b8c7c3;
+        }
+
+        .product-name {
+            font-weight: 600;
+            color: #1d3a3c;
+        }
+
+        .category-badge {
+            background: #ecf3f0;
+            padding: 0.3rem 0.8rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #1f5552;
+            display: inline-block;
+        }
+
+        .price-highlight {
+            font-weight: 700;
+            color: #1b4e4e;
+        }
+
+        .total-row {
+            background-color: #faf2e3 !important;
+            font-weight: 600;
+            border-top: 2px solid #d9b48f;
+        }
+
+        .total-row td {
+            background-color: #faf2e3;
+        }
+
+        .total-label {
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.85rem;
+            color: #544336;
+        }
+
+        .total-qty {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1e3a3a;
+        }
+
+        /* google map section – clean & integrated */
+        .map-heading {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin: 2rem 0 1.2rem 0;
+        }
+
+        .map-heading h2 {
+            font-weight: 650;
+            font-size: 1.6rem;
+            color: #182f32;
+            border-left: 6px solid #e6b12e;
+            padding-left: 1rem;
+        }
+
+        .map-container {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+            border: 1px solid #d9d0c0;
+            width: 100%;
+            height: 280px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 280px;
+            border: 0;
+            display: block;
+        }
+
+        .address-note {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-top: 0.6rem;
+            font-size: 0.9rem;
+            color: #3b5e5e;
+            background: #f7f3ef;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            width: fit-content;
+        }
+
+        .footer-note {
+            margin-top: 2rem;
+            text-align: right;
+            font-size: 0.9rem;
+            color: #556d6b;
+            border-top: 1px dashed #cdd6d3;
+            padding-top: 1.5rem;
+            font-weight: 500;
+        }
+
+        .footer-note i {
+            color: #b8863d;
+            margin-left: 0.4rem;
+        }
+
+        /* for empty category fallback – elegant dash */
+        .dash-soft {
+            color: #8c9b99;
+            font-weight: 400;
+        }
+
+        /* mobile adjustments */
+        @media (max-width: 600px) {
+            .store-wrapper {
+                padding: 1.5rem 1rem;
+            }
+            .store-title h1 {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="store-wrapper">
+        <!-- PAGE HEADING – Mvumilivu online store introduction & identity -->
+        <div class="store-header">
+            <div class="store-title">
+                <h1>
+                    <i class="fas fa-store-alt"></i> 
+                    Mvumilivu Suppliers
+                </h1>
+                <span style="background: #f0e9de; padding: 0.45rem 1.2rem; border-radius: 40px; font-weight: 600; color: #5b4c3a;">
+                    <i class="fas fa-check-circle" style="color: #458b7a;"></i> since 2012
+                </span>
+            </div>
+            <div class="tagline">
+                <span><i class="fas fa-tag"></i> Electronics · Furniture · Home</span>
+                <span><i class="fas fa-truck"></i> Nairobi delivery</span>
+                <span><i class="fas fa-shield-alt"></i> 100% authentic</span>
+            </div>
+            <p style="margin-top: 1.2rem; max-width: 80%; font-size: 1.05rem; color: #2b4b4b;">
+                <i class="fas fa-leaf" style="color: #6b8c7c;"></i> 
+                Welcome to Mvumilivu online store — your trusted dealer for quality electronics, 
+                modern furniture and everyday essentials. We serve individuals and businesses 
+                across Kenya with integrity and value.
+            </p>
+        </div>
+
+        <!-- PRODUCT TABLE – exactly as per spec with images, categories and totals -->
+        <div class="product-table-section">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product Image</th>
+                        <th>Product Name</th>
+                        <th>Category</th>
+                        <th>Quantity</th>
+                        <th>Price (Ksh)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- 1. Laptop Pro – Electronics -->
+                    <tr>
+                        <td class="product-img-cell">
+                            <div class="product-img">
+                                <i class="fas fa-laptop" title="Laptop Pro"></i>
+                            </div>
+                        </td>
+                        <td class="product-name">Laptop Pro</td>
+                        <td><span class="category-badge"><i class="fas fa-microchip"></i> Electronics</span></td>
+                        <td>10</td>
+                        <td class="price-highlight">75,000</td>
+                    </tr>
+                    <!-- 2. Smart X – Category empty (as per original image, left blank) – we present as "—" with subtle styling -->
+                    <tr>
+                        <td class="product-img-cell">
+                            <div class="product-img">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                        </td>
+                        <td class="product-name">Smart X</td>
+                        <td><span class="dash-soft">—</span></td>   <!-- intentionally left blank category, following the given table -->
+                        <td>15</td>
+                        <td class="price-highlight">40,000</td>
+                    </tr>
+                    <!-- 3. Office Chair – Furniture -->
+                    <tr>
+                        <td class="product-img-cell">
+                            <div class="product-img">
+                                <i class="fas fa-chair"></i>
+                            </div>
+                        </td>
+                        <td class="product-name">Office Chair</td>
+                        <td><span class="category-badge"><i class="fas fa-couch"></i> Furniture</span></td>
+                        <td>5</td>
+                        <td class="price-highlight">12,000</td>
+                    </tr>
+                    <!-- 4. Dining Table – Category blank in original image, but consistent: we show dash (—) -->
+                    <tr>
+                        <td class="product-img-cell">
+                            <div class="product-img">
+                                <i class="fas fa-utensils"></i>
+                            </div>
+                        </td>
+                        <td class="product-name">Dining Table</td>
+                        <td><span class="dash-soft">—</span></td>   <!-- as per initial image, category empty -->
+                        <td>3</td>
+                        <td class="price-highlight">35,000</td>
+                    </tr>
+                    <!-- TOTAL PRODUCTS row (exactly as reference) -->
+                    <tr class="total-row">
+                        <td colspan="2" style="font-weight: 700; color: #2c4a2f;"><strong>TOTAL PRODUCTS</strong></td>
+                        <td></td> <!-- empty cell under category -->
+                        <td class="total-qty"><strong>33</strong></td>
+                        <td></td> <!-- price cell intentionally empty in the original -->
+                    </tr>
+                </tbody>
+            </table>
+            <!-- subtle note: icons represent product images – modern illustrative approach -->
+            <p style="font-size: 0.75rem; color: #6a7e7c; margin-top: 0.6rem; text-align: right; letter-spacing: 0.3px;">
+                <i class="fas fa-image"></i> Product images represented with icons for clarity
+            </p>
+        </div>
+
+        <!-- GOOGLE MAP – showing Mvumilivu Suppliers location (Westlands, Nairobi) -->
+        <div style="margin-top: 1.2rem;">
+            <div class="map-heading">
+                <h2><i class="fas fa-map-pin" style="color: #c8482a;"></i> Visit our showroom</h2>
+            </div>
+            <div class="map-container">
+                <!-- Embedded Google Map – Mvumilivu Suppliers location (Westlands, Nairobi, Kenya) 
+                     using coordinates -1.264, 36.812 (Westlands) for realistic presence -->
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.846207394058!2d36.8099623153273!3d-1.263714399072343!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f173c9a8be1b1%3A0x5a2f9dab35e033d0!2sWestlands%2C%20Nairobi!5e0!3m2!1sen!2ske!4v1654789123456!5m2!1sen!2ske" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade"
+                    title="Mvumilivu Suppliers location, Westlands Nairobi">
+                </iframe>
+            </div>
+            <div class="address-note">
+                <i class="fas fa-location-dot" style="color: #bb4a2a;"></i> 
+                Mvumilivu Suppliers, Westlands Business Arcade, Nairobi · Open Mon–Sat 9am–6pm
+            </div>
+        </div>
+
+        <!-- footer brand – consistent with "Mvumilivu Suppliers" in the image -->
+        <div class="footer-note">
+            <i class="fas fa-boxes"></i> wholesale & retail · 
+            <i class="fas fa-phone-alt"></i> +254 700 123456 ·  
+            <span style="font-weight: 700;">Mvumilivu Suppliers</span> — quality you can rely on
+        </div>
+    </div>
+
+    <!-- small note: to host, just copy this file. Share link after hosting (Netlify, GitHub etc.) 
+         Embedded map reflects a real place; coordinates lead to Westlands area -->
+</body>
+</html>
